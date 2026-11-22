@@ -22,10 +22,10 @@ Ground rules built into the skills:
 
 ## Install in Grok Bot
 
-1. In Grok Bot, create a new agent. A suggested name and description are at the top of [b10_SETUP-PROMPT.md](+docs/b10_Youtube-Sponsor-Scout/b10_SETUP-PROMPT.md).
-2. Paste the prompt from [b10_SETUP-PROMPT.md](+docs/b10_Youtube-Sponsor-Scout/b10_SETUP-PROMPT.md) into the new agent's chat.
+1. In Grok Bot, create a new agent. A suggested name and description are at the top of [b10_SETUP-PROMPT.md](+skills/b10_youtube-sponsor-scout/b10_SETUP-PROMPT.md).
+2. Paste the prompt from [b10_SETUP-PROMPT.md](+skills/b10_youtube-sponsor-scout/b10_SETUP-PROMPT.md) into the new agent's chat.
 3. The agent clones this repo, saves each skill, installs the tool, and runs the setup checks. It walks you through anything that's missing.
-4. If you don't have the accounts yet, follow [b10_SETUP.md](+docs/b10_Youtube-Sponsor-Scout/b10_SETUP.md) first, or as the agent asks.
+4. If you don't have the accounts yet, follow [b10_SETUP.md](+skills/b10_youtube-sponsor-scout/b10_SETUP.md) first, or as the agent asks.
 
 Updates are automatic: Step 0 of `b10_youtube-sponsor-scout` pulls this repo and recopies the tool files at the start of every run.
 
@@ -36,7 +36,7 @@ Updates are automatic: Step 0 of `b10_youtube-sponsor-scout` pulls this repo and
 - A free Hunter.io account.
 - The Google Cloud CLI (`gcloud`); the setup skills install it if it's missing.
 
-Free tiers have limits: YouTube's daily API quota and Hunter's monthly free credits. See [b10_SETUP.md](+docs/b10_Youtube-Sponsor-Scout/b10_SETUP.md).
+Free tiers have limits: YouTube's daily API quota and Hunter's monthly free credits. See [b10_SETUP.md](+skills/b10_youtube-sponsor-scout/b10_SETUP.md).
 
 ## Repo layout
 
@@ -46,7 +46,7 @@ Free tiers have limits: YouTube's daily API quota and Hunter's monthly free cred
   b04_hunter-key/              SKILL.md
   b05_gmail-workspace-account/ SKILL.md, scripts/gws.mjs
   b06_sheets-service-account/  SKILL.md
-  b10_youtube-sponsor-scout/   SKILL.md, package.json, scripts/ (cli.mjs, server.mjs, tests, send-pitch-template.html, results-page.canvas.tsx)
+  b10_youtube-sponsor-scout/   SKILL.md, b10_SETUP.md, b10_SETUP-PROMPT.md, package.json, scripts/ (cli.mjs, scout-lib.mjs, tests, send-pitch-template.html, results-page.canvas.tsx)
   b12_sponsor-sheet/           SKILL.md, scripts/sheet.mjs
 ```
 
