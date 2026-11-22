@@ -2,7 +2,7 @@
 import fs from "fs"; import path from "path";
 const [cmd, TOOL, TITLE = "YouTube Sponsor Scout"] = process.argv.slice(2); const envp = path.join(TOOL || ".", ".env");
 const TAB = "Sponsors";
-const HEADERS = ["Searched For", "No.", "Video URL", "Views", "Video Timestamp", "Brand Domain", "Sponsor Name", "Decision Maker Name", "Job Title", "Contact Email", "Extracted Quote", "Outreach Pitch", "Channel", "Logged At", "Status", "Video Title"]; // must match SHEET_HEADERS in the scout's server.mjs
+const HEADERS = ["Searched For", "No.", "Video URL", "Views", "Video Timestamp", "Brand Domain", "Sponsor Name", "Decision Maker Name", "Job Title", "Contact Email", "Extracted Quote", "Outreach Pitch", "Channel", "Logged At", "Status", "Video Title"]; // must match SHEET_HEADERS in the scout's scout-lib.mjs
 const out = (o) => { console.log(JSON.stringify(o)); process.exit(0); };
 const read = () => { const e = {}; try { for (const l of fs.readFileSync(envp, "utf8").split(/\r?\n/)) { const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/); if (!m) continue; let v = m[2].trim(); if (/^(["']).*\1$/s.test(v)) v = v.slice(1, -1); e[m[1]] = v; } } catch {} return e; };
 const save = (kv) => { const keys = Object.keys(kv); const lines = fs.existsSync(envp) ? fs.readFileSync(envp, "utf8").split(/\r?\n/).filter(l => l && !keys.some(k => l.startsWith(k + "="))) : []; for (const k of keys) lines.push(`${k}=${kv[k]}`); fs.writeFileSync(envp + ".tmp", lines.join("\n") + "\n", { mode: 0o600 }); fs.renameSync(envp + ".tmp", envp); fs.chmodSync(envp, 0o600); };

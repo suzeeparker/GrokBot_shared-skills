@@ -1,0 +1,18 @@
+{
+  "name": "youtube-sponsor-scout",
+  "version": "1.1.0",
+  "description": "JSON CLI and library for automated YouTube sponsor detection via YouTube Data API v3, Hunter.io contact enrichment, Google Sheets persistence, and 3-sentence pitch generation",
+  "main": "scripts/scout-lib.mjs",
+  "type": "module",
+  "bin": {
+    "youtube-sponsor-scout": "./scripts/cli.mjs"
+  },
+  "scripts": {
+    "start": "node scripts/cli.mjs",
+    "dev": "node --watch scripts/cli.mjs",
+    "test": "node --test scripts/server.test.mjs scripts/run-ledger.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

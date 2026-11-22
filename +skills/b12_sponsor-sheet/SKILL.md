@@ -15,7 +15,7 @@ The helper script `sheet.mjs` sits next to this SKILL.md. Copy it to `/tmp/b12-s
 - `check <TOOL>`: opens the sheet in `.env` and reports its title, tabs, link, and whether row 1 of `Sponsors` matches the scout's headers
 - `create <TOOL> [title]`: creates a new sheet (default title "YouTube Sponsor Scout") with a `Sponsors` tab, a bold, frozen header row, and the scout's 16 columns (A:P). It saves the ID to `.env` and, if `GOOGLE_SERVICE_ACCOUNT_EMAIL` is in `.env`, shares the sheet with that service account as Editor with no email notification. It refuses if an ID is already set.
 
-The columns come from `SHEET_HEADERS` in the scout's `scripts/server.mjs` (used by `appendSponsorToSheet`): Searched For, No., Video URL, Views, Video Timestamp, Brand Domain, Sponsor Name, Decision Maker Name, Job Title, Contact Email, Extracted Quote, Outreach Pitch, Channel, Logged At, Status, Video Title (16 columns A:P, order chosen by Robin on Oct 29, 2026; the Oct 28 layout had 11 columns A:K). If the scout's columns change, update `HEADERS` in `sheet.mjs` to match and re-push.
+The columns come from `SHEET_HEADERS` in the scout's `scripts/scout-lib.mjs` (used by `appendSponsorToSheet`): Searched For, No., Video URL, Views, Video Timestamp, Brand Domain, Sponsor Name, Decision Maker Name, Job Title, Contact Email, Extracted Quote, Outreach Pitch, Channel, Logged At, Status, Video Title (16 columns A:P, order chosen on Oct 29, 2026; the Oct 28 layout had 11 columns A:K). If the scout's columns change, update `HEADERS` in `sheet.mjs` to match.
 
 ## Input
 - `TOOL`: the scout's folder. Its `.env` is `TOOL/.env`.
