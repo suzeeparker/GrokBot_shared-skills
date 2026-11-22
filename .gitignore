@@ -1,0 +1,13 @@
+.env
+node_modules/
+*.log
+channel.json
+
+# Never commit video or large media
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.zip
