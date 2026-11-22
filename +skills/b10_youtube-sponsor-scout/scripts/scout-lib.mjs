@@ -674,7 +674,7 @@ export async function getGoogleSheetsAccessToken() {
   return tokenData.access_token;
 }
 
-// Sponsors tab columns A:P (Robin, Oct 29 2026). Keep SHEET_HEADERS, buildSheetRow, and b12 sheet.mjs HEADERS in sync.
+// Sponsors tab columns A:P (chosen by the user, Oct 29 2026). Keep SHEET_HEADERS, buildSheetRow, and b12 sheet.mjs HEADERS in sync.
 export const SHEET_HEADERS = [
   "Searched For", "No.", "Video URL", "Views", "Video Timestamp", "Brand Domain", "Sponsor Name",
   "Decision Maker Name", "Job Title", "Contact Email", "Extracted Quote", "Outreach Pitch", "Channel",

@@ -35,7 +35,7 @@ async function workBatch(L, b, { flagged, kept, valid }, H, tag) {
   }
 }
 
-test("Robin's corrected example: N=8, 5 + 2 valid, stops at the 2-batch cap with 7/8, 14 logged, 7 pitched", async () => {
+test("The user's corrected example: N=8, 5 + 2 valid, stops at the 2-batch cap with 7/8, 14 logged, 7 pitched", async () => {
   const S = fakeSearch(), H = fakeHunter();
   const L = newLedger({ topic: "ai tools", count: 8, maxBatches: resolveMaxBatches(undefined, {}) });
   assert.equal(L.maxBatches, 2);

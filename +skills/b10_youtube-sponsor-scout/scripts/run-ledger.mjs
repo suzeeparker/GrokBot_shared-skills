@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const DEFAULT_MAX_BATCHES = 2; // also the hard maximum (Robin: never more than 2 batches)
+export const DEFAULT_MAX_BATCHES = 2; // also the hard maximum (the user: never more than 2 batches)
 export const HARD_MAX_BATCHES = 2;
 export const BATCH_SIZE = 50;
 export const PAGES_PER_QUERY = 2; // pages of one query before switching to the next query variant
@@ -94,7 +94,7 @@ export function status(L) {
       if (v.batch === b.no && v.result === "kept" && v.validEmail) running++;
     }
     const s = batchSummary(L, { ...b, runningTotalAfter: running });
-    // The exact chat line Robin wants after every batch: X kept videos with a valid email, Y verified sponsors sent to
+    // The exact chat line the user wants after every batch: X kept videos with a valid email, Y verified sponsors sent to
     // Hunter, Z videos that matched (flagged as possible sponsorships: kept + rejected, not no-sponsor).
     s.line = batchChatLine(s);
     s.detail = `Batch ${s.batch} - searched ${s.videosSearched} videos ("${s.query}", ${s.order}; ${s.newVideos} new), ` +
