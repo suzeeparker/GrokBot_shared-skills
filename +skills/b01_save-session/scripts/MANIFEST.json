@@ -1,0 +1,31 @@
+{
+  "name": "save-session",
+  "version": "1.0.0",
+  "files": {
+    "!_1st Bot Skills in {pc###s} on Stage {Stg##}-{Ownr}_uYYMMDD/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SKILL.md": "7efb7a5846d39a0cd2fc6e55a4ff9ccf9faa6fe74e01a82bde49c6e5d92c091c",
+    "install.sh": "10dafd75f1e69d0a6a8ca5be146b516dc35495dcc398d07ab4e0869af1152983",
+    "launch.sh": "4fb62beff222ada1be12968cf0f86e57fb40e9e68176c780dea3907e40fc4632",
+    "scripts/.gitignore": "a8db166167d30d2c36fa95cc3163e77a4bc33205ede3b81a368750f25ded3879",
+    "scripts/README.md": "dc46b35d5265e8ca237a9f67accf065e24fac8ebbdcd60331998f909a010d620",
+    "scripts/installers/linux.sh": "78675a5e0d37f9a24ce42b9a3b24f95091280bd1db2ced33107445d70d93e1f1",
+    "scripts/installers/mac.sh": "194c59735de42ee8a541aaebbb0b6b438c34c2ea2b1834968fdd850465870249",
+    "scripts/installers/windows.sh": "83392e40e3cbbf4de19be262a38e0467cc49a10f0de1c3cfca34077d150ad3a2",
+    "scripts/jp61001-01_Transcript-Rules.md": "e7c4105aee28222da5efe886c87dd38fe900ef7bfa6dead7866ede6d095f1f91",
+    "scripts/launchers/linux.sh": "cb3ae59e9fae40a1a4f03e41fbf812043aca57e01d1257dc643bd382a8598748",
+    "scripts/launchers/mac.sh": "722d2c0b0bdbb8ef9601652ba89e5b479a3082491138b5946bfa37f922899397",
+    "scripts/launchers/windows.sh": "118f282ad7665f6b739b516e26b2fecb14323232ddabd28fc3e71c6b39e4bd67",
+    "scripts/lib/common.sh": "3b5f1280834591b570610a75214724953e468eaef972973fcce326922adf63cb",
+    "scripts/lib/detect-os.sh": "882d169466a4dd77069ea7187fe38601ce5a0090a6b4b883b22ac931e40e1b04",
+    "scripts/lib/install-common.sh": "1ece9e258e5adf17cb2ba84a0e8d90be9e52cadda89daacb28c3b05c6875030c",
+    "scripts/lib/manifest.mjs": "00af82d21b099bd2823a4ac39a3258c387ed9b147c8ab2f9206e3992918b6a50",
+    "scripts/lib/register.sh": "95e7df45e065e684fdb626cdc96107a59c14f66b85362a246702c2b3c420bfe7",
+    "scripts/lib/verify.sh": "ceba11db2e9c9eae06771b2a38204b731081eeea29683e1b915f17abb03dda43",
+    "scripts/src/adapters/agy.mjs": "525f7236b0e9e866e7514bd06d13ed7e83d5c38eec888fabbc101ef9236679a9",
+    "scripts/src/adapters/github.mjs": "a80928a99da20e10787d93c2a426f68882f2c6529450aabb51a5c275b173c9ab",
+    "scripts/src/adapters/kiro.mjs": "031ce93ac3a551c8416f1c395840649fd44b08197bd53d48597189318b622d6e",
+    "scripts/src/adapters/util.mjs": "aa9f4bc2578e61aaa24f6ef34ae1b8c9129e639b1d297beb417c1102e2ad029a",
+    "scripts/src/core.mjs": "258db95f24912e735471eb53d981af525d6f29f6cd42f55b9183987a20f0ad47",
+    "scripts/src/save-session.mjs": "23a7f70307fd12bd37a9de4eeb7ce8c007f52c734fde2955c2fa0537d3361c91"
+  }
+}

@@ -13,12 +13,14 @@ Ground rules built into the skills:
 
 | Skill | What it does |
 |---|---|
+| `b01_save-session` | Export and save the current AI coder conversation (Kiro CLI, Antigravity, or GitHub Copilot in VS Code) as a formatted, collapsible Markdown transcript with <details><summary> turn blocks. |
 | `b03_youtube-key` | Makes sure a working YouTube Data API v3 key is saved, creating one with the gcloud CLI if needed. |
 | `b04_hunter-key` | Makes sure a working Hunter.io API key is saved, asking you to paste it into a masked field. |
 | `b05_gmail-workspace-account` | One-time Google sign-in (OAuth) so the tool can create the sheet in your own Drive. |
 | `b06_sheets-service-account` | Creates a Google service account the CLI uses to write rows to the sheet. |
 | `b10_youtube-sponsor-scout` | The main skill: search, verify sponsors, enrich, write pitches, and log to the sheet. Includes the Node.js CLI in `scripts/`. Ends each run with a results Page (sponsor table, editable pitches, Send button). |
 | `b12_sponsor-sheet` | Creates or checks the Sponsors sheet with the right tab and column headers. |
+| `b21_stocks-viewer` | Fetch live stock prices from Yahoo Finance for TSLA, SPCX (SpaceX), NVDA and AAPL (or any tickers) over 1D, 1W, 1M, 6M or 1Y, and check that the price feed is healthy. |
 
 ## Install in Grok Bot
 
@@ -42,12 +44,14 @@ Free tiers have limits: YouTube's daily API quota and Hunter's monthly free cred
 
 ```
 +skills/
+  b01_save-session/              SKILL.md, install.sh, launch.sh, scripts/
   b03_youtube-key/             SKILL.md
   b04_hunter-key/              SKILL.md
   b05_gmail-workspace-account/ SKILL.md, scripts/gws.mjs
   b06_sheets-service-account/  SKILL.md
   b10_youtube-sponsor-scout/   SKILL.md, b10_SETUP.md, b10_SETUP-PROMPT.md, package.json, scripts/ (cli.mjs, scout-lib.mjs, tests, send-pitch-template.html, results-page.canvas.tsx)
   b12_sponsor-sheet/           SKILL.md, scripts/sheet.mjs
+  b21_stocks-viewer/             SKILL.md, install.sh, launch.sh, scripts/
 ```
 
 Your keys live only in `/workspace/agent-tools/youtube-sponsor-scout/.env` on your agent's box, which is never committed.

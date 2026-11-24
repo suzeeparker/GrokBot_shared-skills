@@ -1,0 +1,22 @@
+{
+  "name": "b21-stocks-viewer-scripts",
+  "author": "Robin Mattern",
+  "description": "Standalone Yahoo Finance scripts for the b21 Stocks Viewer skill",
+  "keywords": [
+    "stocks",
+    "yahoo-finance",
+    "b21"
+  ],
+  "license": "ISC",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/fetch-quotes.mjs",
+  "scripts": {
+    "fetch-quotes": "node ./src/fetch-quotes.mjs",
+    "health": "node ./src/health.mjs"
+  },
+  "dependencies": {
+    "yahoo-finance2": "^4.0.6"
+  }
+}

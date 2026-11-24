@@ -1,0 +1,31 @@
+{
+  "name": "stocks-viewer",
+  "version": "1.0.0",
+  "files": {
+    "SKILL.md": "37658ea1f5299f7449c8c677a29542927782bdeb3702cdfd5eba6e3f688fe012",
+    "install.sh": "10dafd75f1e69d0a6a8ca5be146b516dc35495dcc398d07ab4e0869af1152983",
+    "launch.sh": "66ad7843573c574c7bf9a1f44c81eab204438982111b6dcc4c3c590e599df772",
+    "scripts/.env.example": "e8523894a36d9c74ce99d2464755316b6261a3664263e5f812af5fb55adfce37",
+    "scripts/.gitignore": "a8db166167d30d2c36fa95cc3163e77a4bc33205ede3b81a368750f25ded3879",
+    "scripts/README.md": "b91a26d6fe1b0f29ea63b7f0a64343548c9ebbc2e8ff3e8f7106927bf5b3d6b4",
+    "scripts/b21_config.mjs": "2fecd0bdfe2b913f2c8b1245c28c49fc18c514e27b46cc18216d66bc273575a2",
+    "scripts/installers/linux.sh": "78675a5e0d37f9a24ce42b9a3b24f95091280bd1db2ced33107445d70d93e1f1",
+    "scripts/installers/mac.sh": "194c59735de42ee8a541aaebbb0b6b438c34c2ea2b1834968fdd850465870249",
+    "scripts/installers/windows.sh": "83392e40e3cbbf4de19be262a38e0467cc49a10f0de1c3cfca34077d150ad3a2",
+    "scripts/launchers/linux.sh": "cb3ae59e9fae40a1a4f03e41fbf812043aca57e01d1257dc643bd382a8598748",
+    "scripts/launchers/mac.sh": "722d2c0b0bdbb8ef9601652ba89e5b479a3082491138b5946bfa37f922899397",
+    "scripts/launchers/windows.sh": "118f282ad7665f6b739b516e26b2fecb14323232ddabd28fc3e71c6b39e4bd67",
+    "scripts/lib/common.sh": "3b5f1280834591b570610a75214724953e468eaef972973fcce326922adf63cb",
+    "scripts/lib/detect-os.sh": "882d169466a4dd77069ea7187fe38601ce5a0090a6b4b883b22ac931e40e1b04",
+    "scripts/lib/install-common.sh": "1ece9e258e5adf17cb2ba84a0e8d90be9e52cadda89daacb28c3b05c6875030c",
+    "scripts/lib/manifest.mjs": "00af82d21b099bd2823a4ac39a3258c387ed9b147c8ab2f9206e3992918b6a50",
+    "scripts/lib/register.sh": "95e7df45e065e684fdb626cdc96107a59c14f66b85362a246702c2b3c420bfe7",
+    "scripts/lib/verify.sh": "ceba11db2e9c9eae06771b2a38204b731081eeea29683e1b915f17abb03dda43",
+    "scripts/package-lock.json": "e19f2bce2a4242f673d2397892cf18ff2de66fa2bd5a4e6b4cb69b0fe9b36b8d",
+    "scripts/package.json": "2ef84c1214b2c07ba4d311d23429c6c90b9aa2ce6c33f3dae04688c6c7b5501e",
+    "scripts/src/cli.mjs": "6a4e893db099fd3d7e39c2cf3ffea63fbb15542c7a648474601d8bd7d9b0e01f",
+    "scripts/src/fetch-quotes.mjs": "149220acb2b32a01f156bd5c7242ec294cb8f2c550689b40bd54fb8c7c1b7bb6",
+    "scripts/src/health.mjs": "ea53cfae307a7ccd70a53d5871c3fceed0e6c62c7fcebb06cf23a4ad3d67d81f",
+    "scripts/src/yahoo.mjs": "0971a600e235f7348d7d60f2aacba02cf5060a6fe3ab0e078be378a0924ce5de"
+  }
+}
