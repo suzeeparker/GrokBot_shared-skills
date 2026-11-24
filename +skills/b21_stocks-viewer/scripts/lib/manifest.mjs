@@ -13,13 +13,14 @@ if (!root) { console.error('  Error: skill root is required.'); process.exit(2);
 
 const MANIFEST = join(root, 'scripts', 'MANIFEST.json');
 const SKIP_DIRS = new Set(['node_modules', '.git']);
-const SKIP_FILES = new Set(['.env', 'publish.sh']);
+const SKIP_FILES = new Set(['.env', 'publish.sh', 'publish.txt']);
+const BACKUP = /_v\d/;   // backups (matches the repo .gitignore *_v[0-9]*): never published, so never listed
 
 function walk(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
-    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) walk(p, out); }
-    else if (!SKIP_FILES.has(e.name)) out.push(p);
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name) && !BACKUP.test(e.name)) walk(p, out); }
+    else if (!SKIP_FILES.has(e.name) && !BACKUP.test(e.name)) out.push(p);
   }
   return out;
 }

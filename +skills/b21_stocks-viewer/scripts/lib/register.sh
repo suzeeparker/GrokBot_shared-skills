@@ -72,7 +72,7 @@ skill_register() {
     cp -R "${SKILL_DIR}/." "$dest"
   fi
   shopt -u dotglob
-  rm -f "${dest}/scripts/.env" "${dest}/publish.sh"
+  rm -f "${dest}/scripts/.env" "${dest}/publish.sh" "${dest}/publish.txt"
   echo "  Copied to ${sub}/${name} for ${coder}"
   bash "${dest}/scripts/lib/verify.sh" || {
     echo "  To update the manifest, run: install.sh verify --write" >&2

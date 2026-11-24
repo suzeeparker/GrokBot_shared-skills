@@ -1,0 +1,42 @@
+import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import FVARS from './s21_config.js';
+import { stockWatchRouter } from './routes/s21_stock-watch.mjs';
+
+const { HOST, PORT } = FVARS;
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDir = path.resolve(__dirname, process.env.CLIENT_DIR || '../../client2/c21_stocks-viewer-app');
+const port = Number(process.env.SERVER_PORT) || PORT;
+const host = process.env.SERVER_HOST || HOST;
+
+const app = express();
+
+// Read-only public data: allow the page to be served from another origin (e.g. Live Server).
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  next();
+});
+
+app.use((req, res, next) => {
+  console.log(`  >> ${req.method} ${req.url}`);
+  next();
+});
+
+app.get('/health', (req, res) => {
+  res.json({ ok: true, service: 's21_stocks-viewer-api' });
+});
+
+app.use('/api', stockWatchRouter);
+
+app.use(express.static(clientDir, { index: 'c21_index.html' }));
+
+app.use((req, res) => {
+  res.status(404).json({ error: 'not found' });
+});
+
+app.listen(port, host, () => {
+  console.log(`  s21_stocks-viewer-api listening on http://${host}:${port}`);
+  console.log(`  Stock Watch page: http://localhost:${port}/`);
+});

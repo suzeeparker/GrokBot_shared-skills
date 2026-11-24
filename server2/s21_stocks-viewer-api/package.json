@@ -1,0 +1,13 @@
+{
+  "name": "s21-stocks-viewer-api",
+  "author": "Robin Mattern",
+  "description": "s21 Stocks Viewer API: serves Stock Watch data from the b21 skill and the c21 page",
+  "license": "ISC",
+  "version": "0.2.0",
+  "main": "s21_server.mjs",
+  "type": "module",
+  "scripts": {
+    "dev": "node s21_server.mjs",
+    "start": "node s21_server.mjs"
+  }
+}

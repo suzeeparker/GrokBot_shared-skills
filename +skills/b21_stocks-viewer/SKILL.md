@@ -1,6 +1,6 @@
 ---
 name: stocks-viewer
-metadata: { version: "1.0.0" }
+metadata: { version: "1.1.0" }
 description: >-
   Fetch live stock prices from Yahoo Finance for TSLA, SPCX (SpaceX), NVDA and AAPL
   (or any tickers) over 1D, 1W, 1M, 6M or 1Y, and check that the price feed is
@@ -34,6 +34,7 @@ the output is a table. Failures print `Error: ...` to stderr and exit non-zero.
 - Ranges: `1D`, `1W`, `1M`, `6M`, `1Y`. Default tickers: `TSLA,SPCX,NVDA,AAPL`.
 - Change is measured from the start of the range. For `1D` it is measured from the previous close.
 - Defaults (tickers, timeouts) live in `scripts/b21_config.mjs`.
+- If you are Grok Bot, follow `scripts/src/adapters/grokbot/GROKBOT.md`.
 
 ## Prompt to Command Mapping
 
