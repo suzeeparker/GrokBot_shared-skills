@@ -21,6 +21,7 @@ Ground rules built into the skills:
 | `b10_youtube-sponsor-scout` | The main skill: search, verify sponsors, enrich, write pitches, and log to the sheet. Includes the Node.js CLI in `scripts/`. Ends each run with a results Page (sponsor table, editable pitches, Send button). |
 | `b12_sponsor-sheet` | Creates or checks the Sponsors sheet with the right tab and column headers. |
 | `b21_stocks-viewer` | Fetch live stock prices from Yahoo Finance for TSLA, SPCX (SpaceX), NVDA and AAPL (or any tickers) over 1D, 1W, 1M, 6M or 1Y, and check that the price feed is healthy. |
+| `b30a_scraper-viewer` | Extracts one public web page into JSON reports (page text, SEO, AEO checklist, schema.org data) and a product spec CSV, then builds a single-file HTML viewer with PAGE, SEO, AEO, SCHEMA and CSV tabs. |
 | `b30.1_scraper-viewer` | Extracts one public web page into JSON reports (page text, SEO, AEO checklist, schema.org data) and a product spec CSV, then builds a single-file HTML viewer with PAGE, SEO, AEO, SCHEMA and CSV tabs. |
 
 ## Install in Grok Bot
@@ -53,6 +54,7 @@ Free tiers have limits: YouTube's daily API quota and Hunter's monthly free cred
   b10_youtube-sponsor-scout/   SKILL.md, b10_SETUP.md, b10_SETUP-PROMPT.md, package.json, scripts/ (cli.mjs, scout-lib.mjs, tests, send-pitch-template.html, results-page.canvas.tsx)
   b12_sponsor-sheet/           SKILL.md, scripts/sheet.mjs
   b21_stocks-viewer/             SKILL.md, install.sh, launch.sh, scripts/
+  b30_lean-input/b30a_scraper-viewer/  SKILL.md, install.sh, launch.sh, scripts/
   b30-group_lean-input/b30.1_scraper-viewer/  SKILL.md, install.sh, launch.sh, scripts/
 ```
 

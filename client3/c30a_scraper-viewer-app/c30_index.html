@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scraper Viewer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: #fff; color: #1f2328;
+    font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 12px; font-size: 24px; }
+  form { display: grid; grid-template-columns: 9em 1fr; gap: 8px 12px; align-items: center; margin-bottom: 8px; }
+  label { font-weight: 600; }
+  input, select, button { font: inherit; padding: 6px 10px; border: 1px solid #d0d7de; border-radius: 6px; }
+  input, select { width: 100%; }
+  button { background: #2f6fed; border-color: #2f6fed; color: #fff; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .hint { color: #57606a; font-size: 13px; }
+  #status { margin: 8px 0; min-height: 1.4em; }
+  #status.err { color: #cf222e; font-weight: 600; }
+  #summary { white-space: pre-wrap; color: #57606a; font-size: 13px; margin: 0 0 12px; }
+  #pick { display: grid; grid-template-columns: 9em 1fr; gap: 8px 12px; align-items: center; margin-bottom: 8px; }
+  #out { margin: 0; padding: 12px; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px;
+    font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word;
+    max-height: 70vh; overflow: auto; }
+  .k { color: #7a3e9d; } .s { color: #1a7f37; } .n { color: #0550ae; } .b { color: #cf222e; } .nul { color: #888; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Scraper Viewer</h1>
+  <form id="form">
+    <label for="url">URL</label>
+    <input id="url" type="text" autocomplete="off" placeholder="Enter web page URL">
+    <label for="types">Data Types</label>
+    <div><input id="types" autocomplete="off"><div class="hint">all, or any of: page, seo, aeo, schema, product (comma separated)</div></div>
+    <span></span>
+    <div><button id="go" type="submit">Scrape</button></div>
+  </form>
+  <div id="status"></div>
+  <pre id="summary" hidden></pre>
+  <div id="pick" hidden>
+    <label for="files">Output file</label>
+    <select id="files"></select>
+  </div>
+  <pre id="out" hidden></pre>
+</main>
+<script src="c30_config.js"></script>
+<script src="c30_client.js"></script>
+</body>
+</html>

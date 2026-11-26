@@ -12,7 +12,8 @@
      echo -e   ""
      echo -e   "    c|s|a = c)Client, s)Server, or a)both"
      echo -e   "    nStg  = Stage: 1)Prod1, 2)Test2, 3)Dev03, 4-9)Dev0[4-9]"
-     echo -e   "    nApp  = [0-9][0-9]: client#/c#%, server#/s#%, or both/a#%"
+     echo -e   "    nApp  = [0-9][0-9] with an optional letter, e.g. 30a: client#/c#%, server#/s#%, or both/a#%"
+     echo -e   "            (the letter picks folders c30a_*, s30a_*; the port and script names, e.g. s30_server.mjs, ignore it)"
      echo -e   "     -b   = Debug, -q = Quietly, -d do npm install"
      echo -e   ""
      echo -e   "  Example: run-app a01  # runs both Client and Server App No. 01"
@@ -92,6 +93,8 @@ function setPort() { # $1 = 3201, 3251 or 64361: Proj#: 3,64; Stage#: 1)Prod, 2)
     nsp=5;       if [ "${1:0:1}" == "c" ]; then nsp=0; fi
     nPort="${pno}$(( nsp + csn ))${ano}";
     aApp="${1:0:1}${csn}${ano}"
+    aLet="${1:3:1}"; if [[ ! "${aLet}" =~ ^[a-z]$ ]]; then aLet=""; fi          # optional trailing letter, e.g. c30a: folder c30a_*, port and script names stay c30
+    aApp="${aApp}${aLet}"
     aServer="server${csn}"; if [ "${csn}" == "0" ]; then aServer="server"; fi
     aClient="client${csn}"; if [ "${csn}" == "0" ]; then aClient="client"; fi
 #   echo "--nPort: ${nPort}"
@@ -198,7 +201,7 @@ function runServer() {
     cd ${aAppName}                                                              # .(61025.10.4 RAM Remove ${aServer}/${aAppName})
 #   node server.mjs &
 
-    aScript=$( getScriptName "$1" "server" )                                    # .(60819.02.2)
+    aScript=$( getScriptName "${1:0:3}" "server" )                              # .(60819.02.2)
 #   echo "--- aScript Name: ${aScript}"; exit
 
     eval "node --trace-deprecation ${aQuiet} ${aScript} ${aRedir} &"            # .(60920 RAM aRedir empty unless batch)
@@ -268,15 +271,16 @@ function runClient() {
 # elif [ -f "_config.yaml" ]; then mFVARS=$( cat "_config.yaml" ); echo "${mFVARS}"; fi ##.(60819.02.1 RAM it's in aRootDir ??? ).(61025.09.1 GGY ???)
     getPrjNo; getStgNo;  # setDataDir                                             # .(61109.0-1.1 RAM No reason to set create it here)
     nPort="${nPrj}${nStg}##"
-    getAppName "s${1:1:2}" ${nPort}; aServerName=${aAppName}
+    aCodeLet="${1:3:1}"; if [[ ! "${aCodeLet}" =~ ^[a-z]$ ]]; then aCodeLet=""; fi   # optional trailing app letter, e.g. a30a
+    getAppName "s${1:1:2}${aCodeLet}" ${nPort}; aServerName=${aAppName}
 #   echo "  Starting ${aAppName}"; # exit
 
  if [ "${1:0:1}" == "s" ] || [ "${1:0:1}" == "a" ]; then
-    runServer "s${1:1:2}" ${nPort} $2
+    runServer "s${1:1:2}${aCodeLet}" ${nPort} $2
     sleep 6  # Wait for server to start
     fi
  if [ "${1:0:1}" == "c" ] || [ "${1:0:1}" == "a" ]; then
-    runClient "c${1:1:2}" ${nPort} $2
+    runClient "c${1:1:2}${aCodeLet}" ${nPort} $2
     fi
 # ---------------------------------------------------
 

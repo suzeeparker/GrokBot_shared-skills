@@ -102,7 +102,7 @@ Run these in the skill folder. Pass criteria are in the right column.
 | `bash launch.sh nope` | Exit 1 with `Error: unknown command` |
 
 ## Registering with an AI coder
-Run `bash install.sh <ai-coder>` in the skill folder. It copies the skill (without the `b##.#_` prefix) into
+Run `bash install.sh <ai-coder>` in the skill folder. It copies the skill (without the `b##_` or `b##x_` prefix) into
 the project folder that coder reads, and checks the copy.
 
 | AI coder name | Project folder |

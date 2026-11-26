@@ -1,0 +1,13 @@
+{
+  "name": "s30a-scraper-viewer",
+  "author": "Robin Mattern",
+  "description": "s30-01 Scraper Viewer API: runs the b30a_scraper-viewer skill and serves its output files to the c30-01 page",
+  "license": "ISC",
+  "version": "0.1.0",
+  "main": "s30_server.mjs",
+  "type": "module",
+  "scripts": {
+    "dev": "node s30_server.mjs",
+    "start": "node s30_server.mjs"
+  }
+}

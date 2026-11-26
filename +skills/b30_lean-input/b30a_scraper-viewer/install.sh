@@ -15,7 +15,7 @@ case "${1:-}" in
   runs npm ci in scripts/ only if node_modules is missing. It never installs
   system software; if Node is missing it prints the install command for that OS.
 
-  With <ai-coder>, it then copies the skill (without its bNN_ or bNN.N_ prefix) into that
+  With <ai-coder>, it then copies the skill (without its bNN_ or bNNx_ prefix) into that
   AI coder's skill folder in this project and checks the copy against its manifest:
     kiro, kiro-cli                                 .kiro/skills/
     antigravity, agy, copilot, codex, cursor, opencode, buzz   .agents/skills/

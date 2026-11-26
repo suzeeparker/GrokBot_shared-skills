@@ -1,6 +1,6 @@
 # Shared by install.sh (any skill). Copies the skill into an AI coder's project skill folder.
 # The caller must set SKILL_DIR (the master folder, e.g. +skills/b21_stocks-viewer).
-# The copy is named after the master folder without its bNN_ or bNN.N_ prefix, e.g. stocks-viewer.
+# The copy is named after the master folder without its bNN_ or bNNx_ prefix, e.g. stocks-viewer.
 # Copies go only into the project (the git clone root), never into a home folder.
 
 # AI coder -> project skill folder. Add new AI coders here.
@@ -27,7 +27,7 @@ skill_register() {
   root="$(git -C "$SKILL_DIR" rev-parse --show-toplevel 2>/dev/null)" || {
     echo "  Error: ${SKILL_DIR} is not inside a git clone." >&2; exit 1; }
   name="$(basename "$SKILL_DIR")"
-  name="${name#b[0-9][0-9].[0-9]_}"   # a member of a group: b10.3_youtube-key -> youtube-key
+  name="${name#b[0-9][0-9][a-z]_}"   # a member of a group: b10d_youtube-key -> youtube-key
   name="${name#b[0-9][0-9]_}"         # a single skill: b21_stocks-viewer -> stocks-viewer
   dest="${root}/${sub}/${name}"
 

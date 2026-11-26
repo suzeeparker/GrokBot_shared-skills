@@ -16,7 +16,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 export const PROJ_DIR = process.env.PROJ_DIR ?? FOLDERS[OS].PROJ_DIR ?? '';
 export const REPO_DIR = process.env.REPO_DIR ?? FOLDERS[OS].REPO_DIR ?? '';
-export const DATA_DIR = process.env.DATA_DIR ?? (PROJ_DIR ? `${PROJ_DIR}/+data/DBMSs/JSONs/b30.1-01` : '');
+export const DATA_DIR = process.env.DATA_DIR ?? (PROJ_DIR ? `${PROJ_DIR}/+data/DBMSs/JSONs/b30a-01` : '');
 
 export function dataTs(d = new Date()) {
   const p = (n) => String(n).padStart(2, '0');
