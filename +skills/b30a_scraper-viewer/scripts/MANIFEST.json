@@ -1,0 +1,18 @@
+{
+  "name": "scraper-viewer",
+  "version": "1.1.0",
+  "files": {
+    "SKILL.md": "fbdf0523f3b58273f49129a0719d9cccceddd1fd6a28a6eb05b49358fb29b4ef",
+    "launch.sh": "503ab85e0b704ecf23cdbb1578727fcbe07ac46f5c399f9fb13791b6f2ee7d79",
+    "scripts/.env.example": "7b406b2bd64eb1265b3e9456eb2fdad8a32c14fea6a6dd62df8b407204ee0f4a",
+    "scripts/.gitignore": "334392e5cd0c0739d404d3e34c2b6b796a9a9a8ac6619077d034bcb589aae3a3",
+    "scripts/b30_config.mjs": "9f383ee37c7251d10512f58f8d26d2f4acc9f393639010388ab03d6f389777aa",
+    "scripts/requirements.txt": "406e0e7174c245df52c3e7d52bb23d7f0a8d3a22d0f0ee06a781081d6161f779",
+    "scripts/src/make_viewer.py": "f33fe516020686126665dab223868b9ffe54abf6f0b77d74dd7ad061b71319f7",
+    "scripts/src/pyenv.mjs": "701e23f90c1b06ced85c6f718bafa403c701a82c2eb2f122d7b63e3fdb466d78",
+    "scripts/src/scrape.mjs": "035b1d555b692dc26fd2258ffbd47be314eaaa263a8f96616d9d5c4c46389d10",
+    "scripts/src/scrape.py": "b0f1454bfabf4c0257917ed12d95555e4dfd0f8a878089174e714662857ffe67",
+    "scripts/src/setup.mjs": "9d1c55db73a06cd20061a0754fabbeb6f9625c858c0ecd8ec3c65309ce324ef6",
+    "scripts/src/view.mjs": "adf644e02cd3cd686a73b3e6e46cd6e54c230d56c48e4f3d63b0b20f823904af"
+  }
+}

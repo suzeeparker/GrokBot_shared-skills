@@ -1,0 +1,18 @@
+{
+  "name": "save-session",
+  "version": "1.0.0",
+  "files": {
+    "!_1st Bot Skills in {pc###s} on Stage {Stg##}-{Ownr}_uYYMMDD/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SKILL.md": "d2023348f8fbf387c0ca3bcb9a0778ef6e291312702db125b388b7a06db9ad17",
+    "launch.sh": "503ab85e0b704ecf23cdbb1578727fcbe07ac46f5c399f9fb13791b6f2ee7d79",
+    "scripts/.gitignore": "a8db166167d30d2c36fa95cc3163e77a4bc33205ede3b81a368750f25ded3879",
+    "scripts/README.md": "02ecfd5c93c0d871c32437b72cf5306a55176a94a910f83e10087e7b4bf9dcc3",
+    "scripts/jp61001-01_Transcript-Rules.md": "e7c4105aee28222da5efe886c87dd38fe900ef7bfa6dead7866ede6d095f1f91",
+    "scripts/src/adapters/agy.mjs": "525f7236b0e9e866e7514bd06d13ed7e83d5c38eec888fabbc101ef9236679a9",
+    "scripts/src/adapters/github.mjs": "a80928a99da20e10787d93c2a426f68882f2c6529450aabb51a5c275b173c9ab",
+    "scripts/src/adapters/kiro.mjs": "031ce93ac3a551c8416f1c395840649fd44b08197bd53d48597189318b622d6e",
+    "scripts/src/adapters/util.mjs": "aa9f4bc2578e61aaa24f6ef34ae1b8c9129e639b1d297beb417c1102e2ad029a",
+    "scripts/src/core.mjs": "72ab83f548a3f3350e728d87a40914ea52f259f6b1db074073cc960d5dac6ac9",
+    "scripts/src/save-session.mjs": "9eaa69e60ed58e652b416a40aa0b75cb06ddba9eaf156f3820466b352975cf76"
+  }
+}

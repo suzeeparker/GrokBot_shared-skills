@@ -1,0 +1,8 @@
+{
+  "name": "sponsor-sheet",
+  "version": "1.0.0",
+  "files": {
+    "SKILL.md": "de767b10478470130582981649692ea655b8147acc73ad56a28ea62f5f2a7e01",
+    "scripts/sheet.mjs": "f32a045f590c1c77b31d69d0d20c8fda1520ff208b6c4f02acef9177fab0425a"
+  }
+}

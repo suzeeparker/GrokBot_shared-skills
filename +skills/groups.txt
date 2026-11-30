@@ -1,0 +1,3 @@
+# Written by publish: <skill folder> <group folder> for each skill that is a member of a group.
+b00b_get-shared-skill            b00_publish-shared-skill
+b30a_scraper-viewer              b30_lean-input
