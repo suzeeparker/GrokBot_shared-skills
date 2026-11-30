@@ -1,0 +1,10 @@
+{
+  "name": "get-shared-skill",
+  "version": "1.0.0",
+  "files": {
+    "SKILL.md": "682192fb0bfdebc41a841409380e17a45e5b4a875817bb25f4fa09685f2e7272",
+    "scripts/get-shared-skill.sh": "0b93bd1e14de2bcf23449d1e122703b7d43637adb5e1017176e55580c941e68d",
+    "scripts/launch.sh": "503ab85e0b704ecf23cdbb1578727fcbe07ac46f5c399f9fb13791b6f2ee7d79",
+    "scripts/manifest.mjs": "2df6b808049e7b6fc7e9d541d304b92a0428e0641b9302bd1de8a8fead60ea6e"
+  }
+}
