@@ -8,6 +8,7 @@ echo ""
 usage() { cat <<'EOF'
   Usage: skillr.sh <command> <skill> [args...]
 
+  list                                    list the skills in the shared repo on GitHub
   get     <skill> <where> [--force]       install the skill from the shared repo on GitHub
   install <skill> <where> [--force]       install the skill from this repo's +skills folder
   verify  <skill> [--write]               check the skill against scripts/MANIFEST.json, or rebuild it
@@ -87,6 +88,17 @@ find_skill() {
 }
 
 case "${1:-}" in -h|--help) usage; exit 0 ;; "") usage >&2; exit 1 ;; esac
+if [ "$1" = list ]; then   # the skills in the shared repo on GitHub
+  case "${2:-}" in -h|--help)
+    echo "  Usage: skillr.sh list"
+    echo
+    echo "  Lists the skills in the shared repo on GitHub (github.com/suzeeparker/GrokBot_shared-skills): each"
+    echo "  skill's folder, the name it installs as, its group, and what it does. It needs git and downloads only"
+    echo "  the SKILL.md files. Then install one with: skillr.sh get <skill> <where>"
+    exit 0 ;;
+  esac
+  exec bash "$(find_skill b02)/scripts/get-shared-skill.sh" --list
+fi
 if [ "$1" = launch ] && { [ "$#" -lt 2 ] || [ "$2" = -h ] || [ "$2" = --help ]; }; then
   cat <<'EOF'
   Usage: skillr.sh launch <skill> <command> [args...]

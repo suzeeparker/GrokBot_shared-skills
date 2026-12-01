@@ -7,7 +7,9 @@ REPO_URL="${SHARED_SKILLS_URL:-https://github.com/suzeeparker/GrokBot_shared-ski
 usage() { cat <<'EOF'
   Usage: get-shared-skill.sh [--force] <skill> <where>
          get-shared-skill.sh [--force] --from <skill-folder> <where>
+         get-shared-skill.sh --list
 
+  --list          list the skills in the shared repo: folder, the name it installs as, and what it does
   <skill>         the skill in the shared repo: its prefix (b21, b10d), its folder name
                   (b21_stocks-viewer) or its name (stocks-viewer, "stocks viewer")
   --from <folder> install a skill folder on this computer instead (a master in +skills/)
@@ -37,16 +39,54 @@ die() { echo "  Error: $*" >&2; exit 1; }
 lower() { printf '%s' "$1" | tr 'A-Z' 'a-z'; }
 norm() { lower "$1" | tr '_ ' '--'; }   # spaces, hyphens and underscores count as the same
 
-force=0; from=""; args=()
+force=0; from=""; list=0; args=()
 while [ "$#" -gt 0 ]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
+    --list)    list=1 ;;
     --force)   force=1 ;;
     --from)    [ "$#" -ge 2 ] || die "--from needs a skill folder."; from="$2"; shift ;;
     *)         args+=("$1") ;;
   esac
   shift
 done
+
+if [ "$list" = 1 ]; then   # list the skills in the shared repo: folder, installed name, group, first sentence
+  command -v git >/dev/null 2>&1 || die "git is not installed."
+  tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+  # A shallow clone without checkout: only the latest commit, no files written yet. (Not --filter=blob:none:
+  # in a partial clone, Git for Windows 2.55 fails to read the files it fetches at checkout.)
+  out="$(git clone -q --depth 1 --no-checkout "$REPO_URL" "$tmp/repo" 2>&1)" || die "cannot clone ${REPO_URL}: ${out}"
+  mds=()   # every +skills/<folder>/SKILL.md
+  while IFS= read -r p; do mds+=("$p"); done < <(git -C "$tmp/repo" ls-tree -r --name-only HEAD '+skills/' | grep '^+skills/[^/]*/SKILL\.md$' || true)
+  [ "${#mds[@]}" -eq 0 ] || git -C "$tmp/repo" checkout -q HEAD -- "${mds[@]}"
+  git -C "$tmp/repo" cat-file -e HEAD:+skills/groups.txt 2>/dev/null && git -C "$tmp/repo" checkout -q HEAD -- +skills/groups.txt
+  echo "  Skills in ${REPO_URL%.git}:"
+  echo
+  printf '  %-30s %-24s %s\n' "Folder" "Installs as" "What it does"
+  printf '  %-30s %-24s %s\n' "-----------------------------" "-----------------------" "------------------------------------------------------------------------------------------"
+  n=0
+  while IFS= read -r f; do
+    f="${f#+skills/}"
+    case "$f" in *_v[0-9]*) continue ;; b[0-9][0-9]_*|b[0-9][0-9][a-z]_*) ;; *) continue ;; esac
+    md="$tmp/repo/+skills/$f/SKILL.md"; [ -f "$md" ] || continue
+    desc="$(awk '   # the description: one line, a folded >- block, or wrapped lines, up to the next key or ---
+      NR == 1 && /^---/ { fm = 1; next }
+      fm && /^---/ { exit }
+      fm && /^description:/ { on = 1; sub(/^description:[ \t]*/, ""); sub(/^[>|][-+]?[ \t]*$/, ""); d = $0; next }
+      fm && on && /^[A-Za-z_-]+:/ { exit }
+      fm && on { sub(/^[ \t]+/, ""); d = d " " $0 }
+      END { print d }' "$md" | sed 's/^ *//; s/\([.!?]\) .*/\1/' | cut -c1-90)"
+    group="$(awk -v f="$f" '$1 == f { print $2 }' "$tmp/repo/+skills/groups.txt" 2>/dev/null || true)"
+    printf '  %-30s %-24s %s\n' "$f" "${f#*_}" "$desc"
+    [ -z "$group" ] || printf '  %-30s %-24s %s\n' "" "" "(in the group ${group})"
+    n=$((n + 1))
+  done < <(git -C "$tmp/repo" ls-tree -d --name-only HEAD '+skills/')
+  echo
+  echo "  ${n} skill(s). Install one with: get-shared-skill.sh <prefix, folder or name> <where>"
+  exit 0
+fi
+
 if [ -n "$from" ]; then [ "${#args[@]}" -eq 1 ] || { usage >&2; exit 1; }; where="${args[0]}"
 else [ "${#args[@]}" -eq 2 ] || { usage >&2; exit 1; }; given="${args[0]}"; where="${args[1]}"; fi
 
@@ -71,7 +111,7 @@ if [ -n "$from" ]; then
   manifest_js="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/manifest.mjs"   # this script's own folder
 else
   command -v git >/dev/null 2>&1 || die "git is not installed."
-  out="$(git clone -q --depth 1 --filter=blob:none --no-checkout "$REPO_URL" "$tmp/repo" 2>&1)" || die "cannot clone ${REPO_URL}: ${out}"
+  out="$(git clone -q --depth 1 --no-checkout "$REPO_URL" "$tmp/repo" 2>&1)" || die "cannot clone ${REPO_URL}: ${out}"
   gl="$(lower "$given")"; folders=(); matches=()
   while IFS= read -r f; do
     f="${f#+skills/}"
