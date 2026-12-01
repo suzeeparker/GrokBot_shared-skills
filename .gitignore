@@ -2,7 +2,7 @@
 node_modules/
 *.log
 channel.json
-
+.DS_Store
 # Never commit video or large media
 *.mp4
 *.mov
