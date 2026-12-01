@@ -19,7 +19,7 @@ to install and register the skill, and one Grok Bot-only capability: the Stock W
      `git clone https://github.com/suzeeparker/GrokBot_shared-skills.git /workspace/GrokBot_shared-skills`
    - Otherwise: `git -C /workspace/GrokBot_shared-skills pull --ff-only`
 2. Install: `bash <skill>/launch.sh --install`. It checks Node 22+ and runs `npm ci` when needed.
-3. Verify: `node /workspace/GrokBot_shared-skills/+skills/b00b_get-shared-skill/scripts/manifest.mjs <skill>`.
+3. Verify: `node /workspace/GrokBot_shared-skills/+skills/b02_get-shared-skill/scripts/manifest.mjs <skill>`.
    If it fails, show the `FAIL` lines and stop.
 4. Register: save this skill's `SKILL.md` as a Grok Bot skill, assigned to the bot the user names
    (only skills assigned to a bot go with it when the bot is shared). Rewrite every command as an

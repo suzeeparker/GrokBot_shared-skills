@@ -19,13 +19,13 @@ Install one skill from https://github.com/suzeeparker/GrokBot_shared-skills onto
    - its name: `youtube-key` or "youtube key"
 2. Run this from any folder, with the user's skill and where to install it:
    ```
-   curl -fsSL https://raw.githubusercontent.com/suzeeparker/GrokBot_shared-skills/main/%2Bskills/b00b_get-shared-skill/scripts/get-shared-skill.sh | bash -s -- '<skill>' '<where>'
+   curl -fsSL https://raw.githubusercontent.com/suzeeparker/GrokBot_shared-skills/main/%2Bskills/b02_get-shared-skill/scripts/get-shared-skill.sh | bash -s -- '<skill>' '<where>'
    ```
    If this skill is installed, `bash <this skill's folder>/scripts/get-shared-skill.sh '<skill>' '<where>'` does the same.
    `<where>` is your skills folder (the folder your skills are loaded from), or, for an AI coder in a project, its name:
    `kiro` (.kiro/skills), `agy`, `copilot`, `codex`, `cursor`, `opencode`, `buzz` (.agents/skills), or `claude`, `grok` (.claude/skills).
    A `<where>` folder named `+skills` keeps the prefix and the group folders instead (for example
-   `+skills/b30_lean-input/b30a_scraper-viewer`), and getting b00b that way also puts `skillr.sh` next to `+skills`.
+   `+skills/b30_lean-input/b30a_scraper-viewer`), and getting b02 that way also puts `skillr.sh` next to `+skills`.
    The script finds the skill's folder in the repo's `+skills` folder, downloads only that folder, and installs it as
    `<where>/<name>`, without its `b##_` or `b##[a-z]_` prefix (`b10d_youtube-key` becomes `youtube-key`, the `name:` in its
    SKILL.md). An older copy of the same skill is replaced. If the skill has a `launch.sh`, the script checks Node and installs its
@@ -52,4 +52,4 @@ install it with the steps above.
 
 ## Notes
 This skill solves the chicken-and-egg problem of sharing skills. Its SKILL.md can be pasted as plain text, and the script installs
-any skill, including this one (`b00b`).
+any skill, including this one (`b02`).

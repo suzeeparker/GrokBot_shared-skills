@@ -109,7 +109,7 @@ if [ "$#" -lt 2 ] || [ "$2" = -h ] || [ "$2" = --help ]; then   # help for one c
 
   Without --write it is a dry run and writes nothing. It:
     1. checks the master against scripts/MANIFEST.json, if it has one, and that its launch.sh is the same
-       as the common copy in b00b_get-shared-skill/scripts/launch.sh. It stops if either check fails.
+       as the common copy in b02_get-shared-skill/scripts/launch.sh. It stops if either check fails.
     2. prints the plan: the files to be added, changed, removed and left unchanged, in the skill folder and
        for each path listed in the skill's publish.txt.
     3. scans every file to be published for personal data and paths (your name, drive-letter paths, machine names,
@@ -151,12 +151,12 @@ EOF
   <where>   a skills folder, or an AI coder name for its folder in this project (kiro, agy, claude, ...)
   It is installed as <where>/<name>, without its prefix. An older copy of the same skill is replaced.
   If <where> is a folder named +skills, the prefix and group folder are kept instead:
-  +skills/b21_stocks-viewer or +skills/b30_lean-input/b30a_scraper-viewer. Getting b00b this way also
+  +skills/b21_stocks-viewer or +skills/b30_lean-input/b30a_scraper-viewer. Getting b02 this way also
   puts skillr.sh next to +skills, so the other skillr.sh commands work there.
   --force   replace a folder of that name that is not a copy of the skill
   Then it runs launch.sh --install (Node and npm packages) and checks scripts/MANIFEST.json, if the skill has them.
   Examples: skillr.sh get b21 kiro
-            curl -fsSL <the get-shared-skill.sh URL in b00b's SKILL.md> | bash -s -- b00b ./+skills
+            curl -fsSL <the get-shared-skill.sh URL in b02's SKILL.md> | bash -s -- b02 ./+skills
             ./skillr.sh get b30a +skills
 EOF
     exit 0 ;;
@@ -187,7 +187,7 @@ EOF
 fi
 [ "$#" -ge 2 ] || { usage >&2; exit 1; }
 cmd="$1"; ref="$2"; shift 2
-GET="$(find_skill b00b)/scripts/get-shared-skill.sh"
+GET="$(find_skill b02)/scripts/get-shared-skill.sh"
 
 case "$cmd" in
   get)     exec bash "$GET" "$ref" "$@" ;;

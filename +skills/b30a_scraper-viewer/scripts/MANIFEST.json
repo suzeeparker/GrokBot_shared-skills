@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "files": {
     "SKILL.md": "fbdf0523f3b58273f49129a0719d9cccceddd1fd6a28a6eb05b49358fb29b4ef",
-    "launch.sh": "503ab85e0b704ecf23cdbb1578727fcbe07ac46f5c399f9fb13791b6f2ee7d79",
+    "launch.sh": "591d9818442e63d7398da6ce8972dc8993784c1415faa0ec765e14d5dcd5424e",
     "scripts/.env.example": "7b406b2bd64eb1265b3e9456eb2fdad8a32c14fea6a6dd62df8b407204ee0f4a",
     "scripts/.gitignore": "334392e5cd0c0739d404d3e34c2b6b796a9a9a8ac6619077d034bcb589aae3a3",
     "scripts/b30_config.mjs": "9f383ee37c7251d10512f58f8d26d2f4acc9f393639010388ab03d6f389777aa",

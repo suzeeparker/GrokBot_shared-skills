@@ -100,7 +100,7 @@ other folder with that name is left alone.
 
 Add `scripts/src/adapters/<id>.mjs` exporting `id`, `model`, `speaker`, `newest()`,
 `find({session, transcript})` and `read(path)` (see `adapters/util.mjs`), and list it in
-`ADAPTERS` in `save-session.mjs`. Add its skill folder to the AI coder list in `get-shared-skill.sh` (skill `b00b`).
+`ADAPTERS` in `save-session.mjs`. Add its skill folder to the AI coder list in `get-shared-skill.sh` (skill `b02`).
 
 ## Changing the skill
 

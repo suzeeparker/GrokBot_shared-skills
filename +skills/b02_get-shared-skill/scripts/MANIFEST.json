@@ -1,0 +1,14 @@
+{
+  "name": "get-shared-skill",
+  "version": "1.0.0",
+  "files": {
+    "SKILL.md": "c108362716540140cc0712f52d3f7d2f6640f1abb87a5718911fd195bbbf0166",
+    "boot-skill-prompts/README.md": "5ffe826e54581b8a10435d3fb6fd65653dcc2724a6fb4c76d8e52b2ef17c6b5b",
+    "boot-skill-prompts/boot-skill-command.sh": "e916729459a592971557d8512d56776bb5fc6788ddfaf579cf1c900a0e623357",
+    "boot-skill-prompts/boot-skill-prompt_forAICoder.md": "8ae900c713ad4d50e846869df11faf3e0628452b05f22847d16c85b7c6929b00",
+    "boot-skill-prompts/boot-skill-prompt_forGrokBot.md": "92432adcc96ca9854fff3c1bc12007a5d0c8b0b417cc83c794552e45e3fe52f1",
+    "scripts/get-shared-skill.sh": "fd95a1ebb7b362ca891e51e1e309fb04d049d9c7051fbe3008ba7f0beb9735c4",
+    "scripts/launch.sh": "591d9818442e63d7398da6ce8972dc8993784c1415faa0ec765e14d5dcd5424e",
+    "scripts/manifest.mjs": "2df6b808049e7b6fc7e9d541d304b92a0428e0641b9302bd1de8a8fead60ea6e"
+  }
+}

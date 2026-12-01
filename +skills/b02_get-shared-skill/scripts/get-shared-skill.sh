@@ -26,11 +26,11 @@ usage() { cat <<'EOF'
 
   A <where> folder named +skills keeps the prefix and the group folders, as in the author's repo:
   +skills/b21_stocks-viewer, or +skills/b30_lean-input/b30a_scraper-viewer for a group member (the
-  group comes from +skills/groups.txt in the shared repo). Getting b00b this way also puts skillr.sh
+  group comes from +skills/groups.txt in the shared repo). Getting b02 this way also puts skillr.sh
   next to the +skills folder, so skillr.sh get, verify and launch then work there.
 
-  Run it straight from the repo (it can install itself, as b00b):
-    curl -fsSL https://raw.githubusercontent.com/suzeeparker/GrokBot_shared-skills/main/%2Bskills/b00b_get-shared-skill/scripts/get-shared-skill.sh | bash -s -- <skill> <where>
+  Run it straight from the repo (it can install itself, as b02):
+    curl -fsSL https://raw.githubusercontent.com/suzeeparker/GrokBot_shared-skills/main/%2Bskills/b02_get-shared-skill/scripts/get-shared-skill.sh | bash -s -- <skill> <where>
 EOF
 }
 die() { echo "  Error: $*" >&2; exit 1; }
@@ -93,16 +93,16 @@ else
     exit 1
   fi
   folder="${matches[0]}"
-  git -C "$tmp/repo" checkout -q HEAD -- "+skills/${folder}" "+skills/b00b_get-shared-skill/scripts/manifest.mjs" \
+  git -C "$tmp/repo" checkout -q HEAD -- "+skills/${folder}" "+skills/b02_get-shared-skill/scripts/manifest.mjs" \
     || die "cannot download +skills/${folder}."
-  if [ "$keep_prefix" = 1 ]; then   # the group list, and for b00b also skillr.sh (it goes next to +skills)
+  if [ "$keep_prefix" = 1 ]; then   # the group list, and for b02 also skillr.sh (it goes next to +skills)
     for f in +skills/groups.txt skillr.sh; do
       git -C "$tmp/repo" cat-file -e "HEAD:$f" 2>/dev/null && git -C "$tmp/repo" checkout -q HEAD -- "$f"
     done
     group="$(awk -v f="$folder" '$1 == f { print $2 }' "$tmp/repo/+skills/groups.txt" 2>/dev/null || true)"
   fi
   src="$tmp/repo/+skills/${folder}"
-  manifest_js="$tmp/repo/+skills/b00b_get-shared-skill/scripts/manifest.mjs"   # from the same repo snapshot as the skill
+  manifest_js="$tmp/repo/+skills/b02_get-shared-skill/scripts/manifest.mjs"   # from the same repo snapshot as the skill
   [ -f "${src}/SKILL.md" ] || die "+skills/${folder} has no SKILL.md."
 fi
 
@@ -183,8 +183,8 @@ if [ -f "${dest}/scripts/MANIFEST.json" ]; then
   node "$manifest_js" "$dest"
 fi
 [ -f "${dest}/launch.sh" ] || [ -f "${dest}/scripts/MANIFEST.json" ] || echo "  ${name} has only instructions; nothing more to install."
-if [ "$keep_prefix" = 1 ] && [ -z "$from" ] && [ -f "$tmp/repo/skillr.sh" ] && [ "$folder" = b00b_get-shared-skill ]; then
-  cp "$tmp/repo/skillr.sh" "$(dirname "$skills_dir")/skillr.sh"   # skillr.sh comes with b00b and sits next to +skills
+if [ "$keep_prefix" = 1 ] && [ -z "$from" ] && [ -f "$tmp/repo/skillr.sh" ] && [ "$folder" = b02_get-shared-skill ]; then
+  cp "$tmp/repo/skillr.sh" "$(dirname "$skills_dir")/skillr.sh"   # skillr.sh comes with b02 and sits next to +skills
   echo "  Installed skillr.sh at $(dirname "$skills_dir")/skillr.sh."
 fi
 echo "  Installed at ${dest}."

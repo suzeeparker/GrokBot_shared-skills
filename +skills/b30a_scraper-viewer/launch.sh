@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Skill entry point. It is the same file in every skill that has scripts/src/, and it needs only bash and Node 22+.
-# The master copy is +skills/b00_publish-shared-skill/b00b_get-shared-skill/scripts/launch.sh. Edit it there and
+# The master copy is +skills/b02_get-shared-skill/scripts/launch.sh. Edit it there and
 # copy it to each skill; publishing stops if a skill's copy differs.
 set -euo pipefail
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
